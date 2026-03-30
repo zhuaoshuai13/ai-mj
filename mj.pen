@@ -1,0 +1,3419 @@
+{
+  "version": "2.8",
+  "children": [
+    {
+      "type": "frame",
+      "id": "QkVpJ",
+      "x": 10022,
+      "y": -2871,
+      "name": "Mahjong Stats Screen",
+      "theme": {
+        "Mode": "Light"
+      },
+      "clip": true,
+      "width": 430,
+      "height": 932,
+      "fill": "$--mahjong-bg",
+      "cornerRadius": 32,
+      "stroke": {
+        "align": "inside",
+        "thickness": 1,
+        "fill": "$--mahjong-line"
+      },
+      "layout": "vertical",
+      "gap": 14,
+      "padding": [
+        24,
+        20
+      ],
+      "children": [
+        {
+          "type": "frame",
+          "id": "rQhEK",
+          "name": "Header",
+          "width": "fill_container",
+          "justifyContent": "space_between",
+          "children": [
+            {
+              "type": "frame",
+              "id": "sPcxh",
+              "name": "headerText",
+              "layout": "vertical",
+              "gap": 2,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "5w1hT",
+                  "name": "overline",
+                  "fill": "$--mahjong-muted",
+                  "content": "统计总览",
+                  "fontFamily": "Geist",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "3JssV",
+                  "name": "title",
+                  "fill": "$--mahjong-text",
+                  "content": "本局手气簿",
+                  "fontFamily": "JetBrains Mono",
+                  "fontSize": 26,
+                  "fontWeight": "700"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "fHFQW",
+              "name": "functionNav",
+              "layout": "vertical",
+              "gap": 10,
+              "alignItems": "end",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ujQPc",
+                  "name": "functionBtn",
+                  "width": 126,
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "$--mahjong-surface",
+                        "position": 0
+                      },
+                      {
+                        "color": "$--mahjong-primary-tint",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "cornerRadius": 22,
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": 1,
+                    "fill": "$--mahjong-line"
+                  },
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#C4D6C56B",
+                    "offset": {
+                      "x": 0,
+                      "y": 6
+                    },
+                    "blur": 14
+                  },
+                  "gap": 6,
+                  "padding": [
+                    10,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "JNt19",
+                      "name": "functionIcon",
+                      "width": 18,
+                      "height": 18,
+                      "iconFontName": "sparkles",
+                      "iconFontFamily": "lucide",
+                      "fill": "$--mahjong-primary-strong"
+                    },
+                    {
+                      "type": "text",
+                      "id": "c9kfQ",
+                      "name": "functionText",
+                      "fill": "$--mahjong-primary-strong",
+                      "content": "功能",
+                      "fontFamily": "Geist",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "icon_font",
+                      "id": "9Kq6y",
+                      "name": "functionChevron",
+                      "width": 16,
+                      "height": 16,
+                      "iconFontName": "chevron-down",
+                      "iconFontFamily": "lucide",
+                      "fill": "$--mahjong-muted"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "neHLS",
+                  "name": "functionMenu",
+                  "width": 126,
+                  "fill": "$--mahjong-primary-tint",
+                  "cornerRadius": 24,
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": 1,
+                    "fill": "$--mahjong-line"
+                  },
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#C5D7C768",
+                    "offset": {
+                      "x": 0,
+                      "y": 12
+                    },
+                    "blur": 24
+                  },
+                  "layout": "vertical",
+                  "gap": 6,
+                  "padding": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "DFWSf",
+                      "name": "menuItemStats",
+                      "width": "fill_container",
+                      "fill": "$--mahjong-primary-tint",
+                      "cornerRadius": 18,
+                      "gap": 8,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon_font",
+                          "id": "PH2Ga",
+                          "name": "menuIconStats",
+                          "width": 14,
+                          "height": 14,
+                          "iconFontName": "bar-chart-3",
+                          "iconFontFamily": "lucide",
+                          "fill": "$--mahjong-primary-strong"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Bj9SU",
+                          "name": "menuTextStats",
+                          "fill": "$--mahjong-primary-strong",
+                          "content": "统计",
+                          "fontFamily": "Geist",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "39Qx3",
+                      "name": "menuItemRecord",
+                      "width": "fill_container",
+                      "fill": "$--mahjong-surface",
+                      "cornerRadius": 18,
+                      "gap": 8,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon_font",
+                          "id": "u1iA2",
+                          "name": "menuIconRecord",
+                          "width": 14,
+                          "height": 14,
+                          "iconFontName": "scroll-text",
+                          "iconFontFamily": "lucide",
+                          "fill": "$--mahjong-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "CekLj",
+                          "name": "menuTextRecord",
+                          "fill": "$--mahjong-text",
+                          "content": "记录",
+                          "fontFamily": "Geist",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "00HYr",
+                      "name": "menuItemScore",
+                      "width": "fill_container",
+                      "fill": "$--mahjong-surface",
+                      "cornerRadius": 18,
+                      "gap": 8,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon_font",
+                          "id": "rs7Me",
+                          "name": "menuIconScore",
+                          "width": 14,
+                          "height": 14,
+                          "iconFontName": "plus-square",
+                          "iconFontFamily": "lucide",
+                          "fill": "$--mahjong-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "rGTQb",
+                          "name": "menuTextScore",
+                          "fill": "$--mahjong-text",
+                          "content": "记分",
+                          "fontFamily": "Geist",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "k77hS",
+          "name": "Hero Card",
+          "width": "fill_container",
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "enabled": true,
+            "rotation": 180,
+            "size": {
+              "height": 1
+            },
+            "colors": [
+              {
+                "color": "$--mahjong-surface",
+                "position": 0
+              },
+              {
+                "color": "$--mahjong-primary-tint",
+                "position": 1
+              }
+            ]
+          },
+          "cornerRadius": 30,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "$--mahjong-line"
+          },
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "color": "#C5D6C84D",
+            "offset": {
+              "x": 0,
+              "y": 16
+            },
+            "blur": 28
+          },
+          "layout": "vertical",
+          "gap": 16,
+          "padding": 18,
+          "children": [
+            {
+              "type": "frame",
+              "id": "jBDI0",
+              "name": "heroTop",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "bh6PN",
+                  "name": "heroMeta",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "kcXwR",
+                      "name": "heroLabel",
+                      "fill": "$--mahjong-muted",
+                      "content": "近30天牌局表现",
+                      "fontFamily": "Geist",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "LLNAu",
+                      "name": "heroValue",
+                      "fill": "$--mahjong-text",
+                      "content": "+1,248 分",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 30,
+                      "fontWeight": "800"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Or3AM",
+                  "name": "heroBadge",
+                  "fill": "$--mahjong-primary-soft",
+                  "cornerRadius": 999,
+                  "gap": 6,
+                  "padding": [
+                    6,
+                    10
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "bBluo",
+                      "name": "heroBadgeDot",
+                      "fill": "$--mahjong-primary",
+                      "width": 8,
+                      "height": 8
+                    },
+                    {
+                      "type": "text",
+                      "id": "jyoIQ",
+                      "name": "heroBadgeText",
+                      "fill": "$--mahjong-primary-strong",
+                      "content": "状态稳定上扬",
+                      "fontFamily": "Geist",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "tcus3",
+              "name": "heroBottom",
+              "width": "fill_container",
+              "gap": 14,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "441PV",
+                  "name": "ringWrap",
+                  "width": 96,
+                  "height": 96,
+                  "fill": "$--mahjong-surface",
+                  "cornerRadius": 48,
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": 1,
+                    "fill": "$--mahjong-line"
+                  },
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "RjWNX",
+                      "x": 12,
+                      "y": 12,
+                      "name": "ringTrack",
+                      "fill": "#00000000",
+                      "width": 72,
+                      "height": 72,
+                      "stroke": {
+                        "align": "center",
+                        "thickness": 8,
+                        "fill": "$--mahjong-primary-soft"
+                      }
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "Lxerc",
+                      "x": 12,
+                      "y": 12,
+                      "name": "ringValue",
+                      "startAngle": -90,
+                      "sweepAngle": 262,
+                      "fill": "#00000000",
+                      "width": 72,
+                      "height": 72,
+                      "stroke": {
+                        "align": "center",
+                        "thickness": 8,
+                        "fill": "$--mahjong-primary"
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "id": "v109S",
+                      "x": 26,
+                      "y": 31,
+                      "name": "ringCenter",
+                      "fill": "$--mahjong-text",
+                      "content": "68%",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 20,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "uc8rv",
+                  "name": "heroStats",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "dJpiH",
+                      "name": "heroStatsTitle",
+                      "fill": "$--mahjong-text",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "胜率保持在熟人局平均线以上，清一色与自摸场次明显增加。",
+                      "lineHeight": 1.5,
+                      "fontFamily": "Geist",
+                      "fontSize": 13,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "2MIBt",
+          "name": "Filters",
+          "width": "fill_container",
+          "gap": 6,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "eBpKJ",
+              "name": "timeChip",
+              "fill": "$--mahjong-primary-strong",
+              "cornerRadius": 20,
+              "gap": 6,
+              "padding": [
+                10,
+                14
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Z30I2",
+                  "name": "timeText",
+                  "fill": "$--white",
+                  "content": "近30天",
+                  "fontFamily": "Geist",
+                  "fontSize": 12,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "icon_font",
+                  "id": "tGRGy",
+                  "name": "timeIcon",
+                  "width": 14,
+                  "height": 14,
+                  "iconFontName": "chevron-down",
+                  "iconFontFamily": "lucide",
+                  "fill": "$--white"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ilTex",
+              "name": "modeChip",
+              "fill": "$--mahjong-surface",
+              "cornerRadius": 20,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "$--mahjong-line"
+              },
+              "gap": 6,
+              "padding": [
+                10,
+                14
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "qNVNr",
+                  "name": "modeText",
+                  "fill": "$--mahjong-text",
+                  "content": "血战到底",
+                  "fontFamily": "Geist",
+                  "fontSize": 12,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "icon_font",
+                  "id": "bT2Qw",
+                  "name": "modeIcon",
+                  "width": 14,
+                  "height": 14,
+                  "iconFontName": "chevron-down",
+                  "iconFontFamily": "lucide",
+                  "fill": "$--mahjong-muted"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "RRTKB",
+              "name": "tileChip",
+              "fill": "$--mahjong-surface",
+              "cornerRadius": 20,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "$--mahjong-line"
+              },
+              "gap": 6,
+              "padding": [
+                10,
+                14
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "kkyoh",
+                  "name": "tileText",
+                  "fill": "$--mahjong-text",
+                  "content": "立直麻将",
+                  "fontFamily": "Geist",
+                  "fontSize": 12,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "icon_font",
+                  "id": "nP610",
+                  "name": "tileIcon",
+                  "width": 14,
+                  "height": 14,
+                  "iconFontName": "chevron-down",
+                  "iconFontFamily": "lucide",
+                  "fill": "$--mahjong-muted"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "YvB1R",
+          "name": "Metrics",
+          "width": "fill_container",
+          "gap": 10,
+          "children": [
+            {
+              "type": "frame",
+              "id": "pkfHO",
+              "name": "scoreCard",
+              "width": "fill_container",
+              "fill": "$--mahjong-surface",
+              "cornerRadius": 22,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "$--mahjong-line"
+              },
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#C7D6C84A",
+                "offset": {
+                  "x": 0,
+                  "y": 10
+                },
+                "blur": 22
+              },
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "bruyR",
+                  "name": "scoreLabel",
+                  "fill": "$--mahjong-muted",
+                  "content": "输赢分数",
+                  "fontFamily": "Geist",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "text",
+                  "id": "SlSzA",
+                  "name": "scoreValue",
+                  "fill": "$--mahjong-text",
+                  "content": "+326",
+                  "fontFamily": "JetBrains Mono",
+                  "fontSize": 24,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "LlAwt",
+                  "name": "scoreSub",
+                  "fill": "$--mahjong-primary-strong",
+                  "content": "较上周期 +12%",
+                  "fontFamily": "Geist",
+                  "fontSize": 11,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Ff0fL",
+              "name": "moneyCard",
+              "width": "fill_container",
+              "fill": "$--mahjong-primary-tint",
+              "cornerRadius": 22,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "$--mahjong-line"
+              },
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "VbbLZ",
+                  "name": "moneyLabel",
+                  "fill": "$--mahjong-muted",
+                  "content": "输赢钱额",
+                  "fontFamily": "Geist",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "text",
+                  "id": "EQJkc",
+                  "name": "moneyValue",
+                  "fill": "$--mahjong-text",
+                  "content": "¥ 486",
+                  "fontFamily": "JetBrains Mono",
+                  "fontSize": 24,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "36xWQ",
+                  "name": "moneySub",
+                  "fill": "$--mahjong-primary-strong",
+                  "content": "好友局贡献最高",
+                  "fontFamily": "Geist",
+                  "fontSize": 11,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "oXueG",
+              "name": "rateCard",
+              "width": "fill_container",
+              "fill": "$--mahjong-surface",
+              "cornerRadius": 22,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "$--mahjong-line"
+              },
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "jxC2j",
+                  "name": "rateLabel",
+                  "fill": "$--mahjong-muted",
+                  "content": "胜率",
+                  "fontFamily": "Geist",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "text",
+                  "id": "qyWw9",
+                  "name": "rateValue",
+                  "fill": "$--mahjong-text",
+                  "content": "68%",
+                  "fontFamily": "JetBrains Mono",
+                  "fontSize": 24,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "j3STg",
+                  "name": "rateSub",
+                  "fill": "$--mahjong-primary-strong",
+                  "content": "自摸占比 31%",
+                  "fontFamily": "Geist",
+                  "fontSize": 11,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "o9cms",
+          "name": "Trend Card",
+          "width": "fill_container",
+          "fill": "$--mahjong-surface",
+          "cornerRadius": 30,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "$--mahjong-line"
+          },
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "color": "#C7D8C852",
+            "offset": {
+              "x": 0,
+              "y": 14
+            },
+            "blur": 26
+          },
+          "layout": "vertical",
+          "gap": 14,
+          "padding": 18,
+          "children": [
+            {
+              "type": "frame",
+              "id": "VrTRH",
+              "name": "trendHead",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "6EJwT",
+                  "name": "trendTitleWrap",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "QPreU",
+                      "name": "trendTitle",
+                      "fill": "$--mahjong-text",
+                      "content": "走势与手感",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 18,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "DLH1N",
+                      "name": "trendDesc",
+                      "fill": "$--mahjong-muted",
+                      "content": "最近 6 场表现曲线",
+                      "fontFamily": "Geist",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "UedKX",
+                  "name": "trendBadge",
+                  "fill": "$--mahjong-primary-tint",
+                  "cornerRadius": 999,
+                  "gap": 6,
+                  "padding": [
+                    6,
+                    10
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "35czl",
+                      "name": "trendGlow",
+                      "fill": "$--mahjong-gold",
+                      "width": 10,
+                      "height": 10,
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#E7C98C88",
+                        "blur": 10,
+                        "spread": 2
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "id": "4CPGQ",
+                      "name": "trendBadgeText",
+                      "fill": "$--mahjong-text",
+                      "content": "连胜 3 场",
+                      "fontFamily": "Geist",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "BqYmB",
+              "name": "trendGraph",
+              "width": "fill_container",
+              "height": 150,
+              "fill": "$--mahjong-primary-tint",
+              "cornerRadius": 22,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "line",
+                  "id": "H0crY",
+                  "x": 14,
+                  "y": 34,
+                  "name": "grid1",
+                  "width": 330,
+                  "height": 0,
+                  "stroke": {
+                    "align": "center",
+                    "thickness": 1,
+                    "fill": "$--mahjong-line"
+                  }
+                },
+                {
+                  "type": "line",
+                  "id": "8eFzR",
+                  "x": 14,
+                  "y": 74,
+                  "name": "grid2",
+                  "width": 330,
+                  "height": 0,
+                  "stroke": {
+                    "align": "center",
+                    "thickness": 1,
+                    "fill": "$--mahjong-line"
+                  }
+                },
+                {
+                  "type": "line",
+                  "id": "VyR6e",
+                  "x": 14,
+                  "y": 114,
+                  "name": "grid3",
+                  "width": 330,
+                  "height": 0,
+                  "stroke": {
+                    "align": "center",
+                    "thickness": 1,
+                    "fill": "$--mahjong-line"
+                  }
+                },
+                {
+                  "type": "path",
+                  "id": "ShmJ2",
+                  "x": 18,
+                  "y": 26,
+                  "name": "trendPath",
+                  "geometry": "M0 66c32 10 52-50 90-42 34 7 60 44 100 28 34-13 54-44 118-52",
+                  "fill": "#00000000",
+                  "width": 308,
+                  "height": 86,
+                  "stroke": {
+                    "align": "center",
+                    "thickness": 4,
+                    "join": "round",
+                    "cap": "round",
+                    "fill": "$--mahjong-primary-strong"
+                  }
+                },
+                {
+                  "type": "ellipse",
+                  "id": "73VJK",
+                  "x": 14,
+                  "y": 88,
+                  "name": "point1",
+                  "fill": "$--mahjong-surface",
+                  "width": 14,
+                  "height": 14,
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": 4,
+                    "fill": "$--mahjong-primary"
+                  },
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#6FA28655",
+                    "blur": 10,
+                    "spread": 2
+                  }
+                },
+                {
+                  "type": "ellipse",
+                  "id": "IEUYC",
+                  "x": 100,
+                  "y": 38,
+                  "name": "point2",
+                  "fill": "$--mahjong-surface",
+                  "width": 14,
+                  "height": 14,
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": 4,
+                    "fill": "$--mahjong-primary"
+                  },
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#6FA28655",
+                    "blur": 10,
+                    "spread": 2
+                  }
+                },
+                {
+                  "type": "ellipse",
+                  "id": "lCMcx",
+                  "x": 190,
+                  "y": 60,
+                  "name": "point3",
+                  "fill": "$--mahjong-surface",
+                  "width": 14,
+                  "height": 14,
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": 4,
+                    "fill": "$--mahjong-primary"
+                  },
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#6FA28655",
+                    "blur": 10,
+                    "spread": 2
+                  }
+                },
+                {
+                  "type": "ellipse",
+                  "id": "6btiJ",
+                  "x": 290,
+                  "y": 18,
+                  "name": "point4",
+                  "fill": "$--mahjong-surface",
+                  "width": 14,
+                  "height": 14,
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": 4,
+                    "fill": "$--mahjong-gold"
+                  },
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#E7C98C88",
+                    "blur": 12,
+                    "spread": 2
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "r5GlD",
+              "name": "axis",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "9hcxw",
+                  "name": "axisText1",
+                  "fill": "$--mahjong-muted",
+                  "content": "六局前",
+                  "fontFamily": "Geist",
+                  "fontSize": 11,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "text",
+                  "id": "dx1UL",
+                  "name": "axisText2",
+                  "fill": "$--mahjong-muted",
+                  "content": "现在",
+                  "fontFamily": "Geist",
+                  "fontSize": 11,
+                  "fontWeight": "500"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "xyRa3",
+          "name": "Segment",
+          "width": "fill_container",
+          "fill": "$--mahjong-primary-soft",
+          "cornerRadius": 24,
+          "gap": 4,
+          "padding": 4,
+          "children": [
+            {
+              "type": "frame",
+              "id": "8XqEW",
+              "name": "seg1",
+              "width": "fill_container",
+              "fill": "$--mahjong-surface",
+              "cornerRadius": 19,
+              "padding": [
+                10,
+                0
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "HaRXS",
+                  "name": "seg1Text",
+                  "fill": "$--mahjong-text",
+                  "content": "分数",
+                  "fontFamily": "Geist",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Fqi3U",
+              "name": "seg2",
+              "width": "fill_container",
+              "padding": [
+                10,
+                0
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "KITV8",
+                  "name": "seg2Text",
+                  "fill": "$--mahjong-muted",
+                  "content": "金额",
+                  "fontFamily": "Geist",
+                  "fontSize": 13,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "A1BKh",
+              "name": "seg3",
+              "width": "fill_container",
+              "padding": [
+                10,
+                0
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "UMGAR",
+                  "name": "seg3Text",
+                  "fill": "$--mahjong-muted",
+                  "content": "胡牌率",
+                  "fontFamily": "Geist",
+                  "fontSize": 13,
+                  "fontWeight": "500"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "mNY76",
+          "name": "Insight",
+          "width": "fill_container",
+          "fill": "$--mahjong-primary-tint",
+          "cornerRadius": 24,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "$--mahjong-line"
+          },
+          "gap": 10,
+          "padding": [
+            14,
+            16
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "2jNcP",
+              "name": "insightDot",
+              "fill": "$--mahjong-primary",
+              "width": 10,
+              "height": 10
+            },
+            {
+              "type": "text",
+              "id": "lSmVe",
+              "name": "insightText",
+              "fill": "$--mahjong-text",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "高光：立直麻将近 10 局平均每局净胜 48 分",
+              "lineHeight": 1.5,
+              "fontFamily": "Geist",
+              "fontSize": 12,
+              "fontWeight": "500"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "aZcLF",
+      "x": 10512,
+      "y": -2871,
+      "name": "Mahjong Submit Screen",
+      "theme": {
+        "Mode": "Light"
+      },
+      "clip": true,
+      "width": 430,
+      "height": 932,
+      "fill": "$--mahjong-bg",
+      "cornerRadius": 32,
+      "stroke": {
+        "align": "inside",
+        "thickness": 1,
+        "fill": "$--mahjong-line"
+      },
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "RQHF1",
+          "name": "Safe Area",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 14,
+          "padding": 18,
+          "children": [
+            {
+              "type": "frame",
+              "id": "Rri23",
+              "name": "Hero",
+              "width": "fill_container",
+              "fill": "$--mahjong-surface",
+              "cornerRadius": 26,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "$--mahjong-line"
+              },
+              "layout": "vertical",
+              "gap": 12,
+              "padding": 18,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ignXP",
+                  "name": "heroTop",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Syzf1",
+                      "name": "heroText",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "XejZX",
+                          "name": "hello",
+                          "fill": "$--mahjong-text",
+                          "content": "记一场麻将",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 28,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "CxBRi",
+                          "name": "subhello",
+                          "fill": "$--mahjong-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "补全时间、玩法和输赢，系统会自动折算金额与胜率样本。",
+                          "fontFamily": "Geist",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "iWIAX",
+                      "name": "functionNav",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "cfaWe",
+                          "name": "functionBtn",
+                          "fill": "$--mahjong-surface",
+                          "cornerRadius": 20,
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1,
+                            "fill": "$--mahjong-line"
+                          },
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#C9D8CA66",
+                            "offset": {
+                              "x": 0,
+                              "y": 8
+                            },
+                            "blur": 18
+                          },
+                          "gap": 8,
+                          "padding": [
+                            9,
+                            14
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon_font",
+                              "id": "9amo3",
+                              "name": "functionIcon",
+                              "width": 18,
+                              "height": 18,
+                              "iconFontName": "sparkles",
+                              "iconFontFamily": "lucide",
+                              "fill": "$--mahjong-primary-strong"
+                            },
+                            {
+                              "type": "text",
+                              "id": "3jZfe",
+                              "name": "functionText",
+                              "fill": "$--mahjong-primary-strong",
+                              "content": "功能",
+                              "fontFamily": "Geist",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "icon_font",
+                              "id": "RIraL",
+                              "name": "functionChevron",
+                              "width": 16,
+                              "height": 16,
+                              "iconFontName": "chevron-down",
+                              "iconFontFamily": "lucide",
+                              "fill": "$--mahjong-muted"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "0HlId",
+                          "name": "functionMenu",
+                          "fill": "$--mahjong-surface",
+                          "cornerRadius": 22,
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1,
+                            "fill": "$--mahjong-line"
+                          },
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#C6D7C75C",
+                            "offset": {
+                              "x": 0,
+                              "y": 10
+                            },
+                            "blur": 20
+                          },
+                          "layout": "vertical",
+                          "gap": 4,
+                          "padding": 6,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "iYPxi",
+                              "name": "menuItemStats",
+                              "width": 120,
+                              "cornerRadius": 16,
+                              "gap": 8,
+                              "padding": [
+                                10,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon_font",
+                                  "id": "5X3jW",
+                                  "name": "menuIconStats",
+                                  "width": 14,
+                                  "height": 14,
+                                  "iconFontName": "bar-chart-3",
+                                  "iconFontFamily": "lucide",
+                                  "fill": "$--mahjong-muted"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "gE61v",
+                                  "name": "menuTextStats",
+                                  "fill": "$--mahjong-text",
+                                  "content": "统计",
+                                  "fontFamily": "Geist",
+                                  "fontSize": 13,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "hP7w9",
+                              "name": "menuItemRecord",
+                              "width": 120,
+                              "fill": "$--mahjong-primary-tint",
+                              "cornerRadius": 16,
+                              "gap": 8,
+                              "padding": [
+                                10,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon_font",
+                                  "id": "AzmU3",
+                                  "name": "menuIconRecord",
+                                  "width": 14,
+                                  "height": 14,
+                                  "iconFontName": "scroll-text",
+                                  "iconFontFamily": "lucide",
+                                  "fill": "$--mahjong-primary-strong"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "ZJ3Da",
+                                  "name": "menuTextRecord",
+                                  "fill": "$--mahjong-primary-strong",
+                                  "content": "记录",
+                                  "fontFamily": "Geist",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "5X1aO",
+                              "name": "menuItemScore",
+                              "width": 120,
+                              "cornerRadius": 16,
+                              "gap": 8,
+                              "padding": [
+                                10,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon_font",
+                                  "id": "eAoGc",
+                                  "name": "menuIconScore",
+                                  "width": 14,
+                                  "height": 14,
+                                  "iconFontName": "plus-square",
+                                  "iconFontFamily": "lucide",
+                                  "fill": "$--mahjong-muted"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "rDYBS",
+                                  "name": "menuTextScore",
+                                  "fill": "$--mahjong-text",
+                                  "content": "记分",
+                                  "fontFamily": "Geist",
+                                  "fontSize": 13,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "OIV1z",
+                  "name": "heroMeta",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "N2Sxz",
+                      "name": "metaCard1",
+                      "width": "fill_container",
+                      "fill": "$--mahjong-primary-tint",
+                      "cornerRadius": 20,
+                      "layout": "vertical",
+                      "gap": 6,
+                      "padding": 14,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "wLYQ7",
+                          "name": "metaLabel1",
+                          "fill": "$--mahjong-muted",
+                          "content": "默认人数",
+                          "fontFamily": "Geist",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "jQMzW",
+                          "name": "metaValue1",
+                          "fill": "$--mahjong-text",
+                          "content": "4 人局",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 18,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "oMRkS",
+                      "name": "metaCard2",
+                      "width": "fill_container",
+                      "fill": "#F8F5EC",
+                      "cornerRadius": 20,
+                      "layout": "vertical",
+                      "gap": 6,
+                      "padding": 14,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "2917a",
+                          "name": "metaLabel2",
+                          "fill": "$--mahjong-muted",
+                          "content": "金额换算",
+                          "fontFamily": "Geist",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "cHShl",
+                          "name": "metaValue2",
+                          "fill": "$--mahjong-text",
+                          "content": "1 分 = ¥1",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 18,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "V2ynY",
+              "name": "Scroll Content",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "J5jCc",
+                  "name": "Time Section",
+                  "width": "fill_container",
+                  "fill": "$--mahjong-surface",
+                  "cornerRadius": 24,
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": 1,
+                    "fill": "$--mahjong-line"
+                  },
+                  "layout": "vertical",
+                  "gap": 10,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "2OlG9",
+                      "name": "timeTitle",
+                      "fill": "$--mahjong-text",
+                      "content": "对局时间",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 17,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "sR1UR",
+                      "name": "timeHint",
+                      "fill": "$--mahjong-muted",
+                      "content": "开始和结束精确到年月日时分。",
+                      "fontFamily": "Geist",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "mbxpZ",
+                      "name": "timeRow1",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "BJaHh",
+                          "name": "startBox",
+                          "width": "fill_container",
+                          "fill": "$--mahjong-primary-tint",
+                          "cornerRadius": 18,
+                          "layout": "vertical",
+                          "gap": 3,
+                          "padding": 10,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "rzHXv",
+                              "name": "startLabel",
+                              "fill": "$--mahjong-muted",
+                              "content": "开始时间",
+                              "fontFamily": "Geist",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "uHXDN",
+                              "name": "startValue",
+                              "fill": "$--mahjong-text",
+                              "content": "02/14 18:30",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "U3dY6",
+                          "name": "endBox",
+                          "width": "fill_container",
+                          "fill": "#F7F7F4",
+                          "cornerRadius": 18,
+                          "layout": "vertical",
+                          "gap": 3,
+                          "padding": 10,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "MtB4a",
+                              "name": "endLabel",
+                              "fill": "$--mahjong-muted",
+                              "content": "结束时间",
+                              "fontFamily": "Geist",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "FAgBS",
+                              "name": "endValue",
+                              "fill": "$--mahjong-text",
+                              "content": "02/14 22:10",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "BuEkP",
+                      "name": "durationBar",
+                      "width": "fill_container",
+                      "fill": "#F5EFE2",
+                      "cornerRadius": 18,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "65Fc0",
+                          "name": "durationText",
+                          "fill": "$--mahjong-text",
+                          "content": "本局时长 3 小时 40 分",
+                          "fontFamily": "Geist",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "57OP2",
+                          "name": "durationChip",
+                          "fill": "$--mahjong-primary-soft",
+                          "cornerRadius": 999,
+                          "padding": [
+                            6,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "NP960",
+                              "name": "durationChipText",
+                              "fill": "$--mahjong-primary-strong",
+                              "content": "自动计算",
+                              "fontFamily": "Geist",
+                              "fontSize": 11,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "TLlRC",
+                  "name": "Rules Section",
+                  "width": "fill_container",
+                  "fill": "$--mahjong-surface",
+                  "cornerRadius": 24,
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": 1,
+                    "fill": "$--mahjong-line"
+                  },
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "YOPSQ",
+                      "name": "rulesTitle",
+                      "fill": "$--mahjong-text",
+                      "content": "玩法与规则",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 17,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "G0gUF",
+                      "name": "chips1",
+                      "width": "fill_container",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "DPI4c",
+                          "name": "chipPlay",
+                          "width": "fill_container",
+                          "fill": "$--mahjong-primary-tint",
+                          "cornerRadius": 18,
+                          "layout": "vertical",
+                          "gap": 4,
+                          "padding": 12,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "j6gnB",
+                              "name": "chipPlayLabel",
+                              "fill": "$--mahjong-muted",
+                              "content": "麻将玩法",
+                              "fontFamily": "Geist",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "3xIyK",
+                              "name": "chipPlayValue",
+                              "fill": "$--mahjong-primary-strong",
+                              "content": "血战到底",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "DNdII",
+                          "name": "chipKind",
+                          "width": "fill_container",
+                          "fill": "#F7F7F4",
+                          "cornerRadius": 18,
+                          "layout": "vertical",
+                          "gap": 4,
+                          "padding": 12,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "LkWhD",
+                              "name": "chipKindLabel",
+                              "fill": "$--mahjong-muted",
+                              "content": "麻将种类",
+                              "fontFamily": "Geist",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "tEYvI",
+                              "name": "chipKindValue",
+                              "fill": "$--mahjong-text",
+                              "content": "姚鸡麻将",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "vEp4W",
+                      "name": "chips2",
+                      "width": "fill_container",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "5mlwp",
+                          "name": "chipSwap",
+                          "width": "fill_container",
+                          "fill": "#F7F7F4",
+                          "cornerRadius": 18,
+                          "layout": "vertical",
+                          "gap": 4,
+                          "padding": 12,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "6A6Hp",
+                              "name": "chipSwapLabel",
+                              "fill": "$--mahjong-muted",
+                              "content": "换三张",
+                              "fontFamily": "Geist",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "YyYYl",
+                              "name": "chipSwapValue",
+                              "fill": "$--mahjong-text",
+                              "content": "是",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Ny4Ub",
+                          "name": "chipWin",
+                          "width": "fill_container",
+                          "fill": "$--mahjong-primary-soft",
+                          "cornerRadius": 18,
+                          "layout": "vertical",
+                          "gap": 4,
+                          "padding": 12,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "jNx4G",
+                              "name": "chipWinLabel",
+                              "fill": "$--mahjong-muted",
+                              "content": "自摸规则",
+                              "fontFamily": "Geist",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "KPScq",
+                              "name": "chipWinValue",
+                              "fill": "$--mahjong-primary-strong",
+                              "content": "加倍",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "dNsUw",
+                  "name": "Score Section",
+                  "width": "fill_container",
+                  "fill": "$--mahjong-surface",
+                  "cornerRadius": 24,
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": 1,
+                    "fill": "$--mahjong-line"
+                  },
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "8RNwq",
+                      "name": "scoreTitle",
+                      "fill": "$--mahjong-text",
+                      "content": "输赢与折算",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 17,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "lM11L",
+                      "name": "scoreRow",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "gkx6i",
+                          "name": "scoreBox",
+                          "width": "fill_container",
+                          "fill": "$--mahjong-primary-tint",
+                          "cornerRadius": 18,
+                          "layout": "vertical",
+                          "gap": 4,
+                          "padding": 12,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "T6ra5",
+                              "name": "scoreLabel",
+                              "fill": "$--mahjong-muted",
+                              "content": "输赢分数",
+                              "fontFamily": "Geist",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "ZzgJo",
+                              "name": "scoreValue",
+                              "fill": "$--mahjong-primary-strong",
+                              "content": "+128",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 24,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "8Oinu",
+                          "name": "moneyBox",
+                          "width": "fill_container",
+                          "fill": "#F7F7F4",
+                          "cornerRadius": 18,
+                          "layout": "vertical",
+                          "gap": 4,
+                          "padding": 12,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "M7yps",
+                              "name": "moneyLabel",
+                              "fill": "$--mahjong-muted",
+                              "content": "1 分多少钱",
+                              "fontFamily": "Geist",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "XRQN7",
+                              "name": "moneyValue",
+                              "fill": "$--mahjong-text",
+                              "content": "¥ 1.00",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 24,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "7TGTQ",
+                      "name": "summaryBar",
+                      "width": "fill_container",
+                      "fill": "#F5EFE2",
+                      "cornerRadius": 18,
+                      "padding": [
+                        14,
+                        16
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "uknA8",
+                          "name": "summaryText",
+                          "fill": "$--mahjong-muted",
+                          "content": "预计结算金额",
+                          "fontFamily": "Geist",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "EXR21",
+                          "name": "summaryValue",
+                          "fill": "$--mahjong-text",
+                          "content": "+ ¥128",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 18,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "2gQBU",
+              "name": "Bottom Actions",
+              "width": "fill_container",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "woQ2o",
+                  "name": "secondary",
+                  "width": "fill_container",
+                  "fill": "$--mahjong-primary-soft",
+                  "cornerRadius": 20,
+                  "padding": [
+                    14,
+                    16
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "nQpap",
+                      "name": "secondaryText",
+                      "fill": "$--mahjong-primary-strong",
+                      "content": "存草稿",
+                      "fontFamily": "Geist",
+                      "fontSize": 15,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "8nO6l",
+                  "name": "primary",
+                  "width": "fill_container",
+                  "fill": "$--mahjong-primary",
+                  "cornerRadius": 20,
+                  "padding": [
+                    14,
+                    16
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "HMJBy",
+                      "name": "primaryText",
+                      "fill": "#FFFFFF",
+                      "content": "提交本局",
+                      "fontFamily": "Geist",
+                      "fontSize": 15,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "fwtMe",
+      "x": 11022,
+      "y": -2871,
+      "name": "Mahjong Score Screen",
+      "theme": {
+        "Mode": "Light"
+      },
+      "clip": true,
+      "width": 430,
+      "height": 932,
+      "fill": "$--mahjong-bg",
+      "cornerRadius": 32,
+      "stroke": {
+        "align": "inside",
+        "thickness": 1,
+        "fill": "$--mahjong-line"
+      },
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "PRAn1",
+          "name": "Safe Area",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 16,
+          "padding": [
+            20,
+            18
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "ezvMR",
+              "name": "Header Card",
+              "width": "fill_container",
+              "fill": "$--mahjong-surface",
+              "cornerRadius": 26,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "$--mahjong-line"
+              },
+              "layout": "vertical",
+              "gap": 10,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "5KMqe",
+                  "name": "heroTop",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "anLKc",
+                      "name": "heroText",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "9x7bH",
+                          "name": "title",
+                          "fill": "$--mahjong-text",
+                          "content": "四人记分",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 26,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "yC7JY",
+                          "name": "desc",
+                          "fill": "$--mahjong-muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "点击给分，为每位玩家快速增减分数。昵称和头像都可修改。",
+                          "fontFamily": "Geist",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ONZWI",
+                      "name": "status",
+                      "fill": "$--mahjong-primary-soft",
+                      "cornerRadius": 999,
+                      "gap": 6,
+                      "padding": [
+                        8,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "qMW4W",
+                          "name": "dot",
+                          "fill": "$--mahjong-primary",
+                          "width": 8,
+                          "height": 8
+                        },
+                        {
+                          "type": "text",
+                          "id": "QJBe2",
+                          "name": "statusText",
+                          "fill": "$--mahjong-primary-strong",
+                          "content": "实时记分",
+                          "fontFamily": "Geist",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "acSak",
+                  "name": "summary",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "GRsfR",
+                      "name": "sum2",
+                      "width": "fill_container",
+                      "fill": "#F5EFE2",
+                      "cornerRadius": 18,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "3MB8g",
+                          "name": "lab2",
+                          "fill": "$--mahjong-muted",
+                          "content": "总分校验",
+                          "fontFamily": "Geist",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "fcsio",
+                          "name": "val2",
+                          "fill": "$--mahjong-text",
+                          "content": "0 分",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 18,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "tGzm1",
+              "name": "Score Picker",
+              "width": "fill_container",
+              "fill": "$--mahjong-surface",
+              "cornerRadius": 24,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "$--mahjong-line"
+              },
+              "layout": "vertical",
+              "gap": 12,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "6CESw",
+                  "name": "pickerTitle",
+                  "fill": "$--mahjong-text",
+                  "content": "固定给分",
+                  "fontFamily": "JetBrains Mono",
+                  "fontSize": 16,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "Lg6et",
+                  "name": "pickerHint",
+                  "fill": "$--mahjong-muted",
+                  "content": "先选分值，再点击下方玩家的给分。",
+                  "fontFamily": "Geist",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "25Qvu",
+                  "name": "chipRow1",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "O7mfm",
+                      "name": "chip8",
+                      "width": "fill_container",
+                      "fill": "$--mahjong-primary",
+                      "cornerRadius": 16,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "8zMJX",
+                          "name": "chip8Text",
+                          "fill": "#FFFFFF",
+                          "content": "8",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 15,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "CWtdr",
+                      "name": "chip16",
+                      "width": "fill_container",
+                      "fill": "$--mahjong-primary-soft",
+                      "cornerRadius": 16,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "aFXbC",
+                          "name": "chip16Text",
+                          "fill": "$--mahjong-primary-strong",
+                          "content": "16",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 15,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "GRKn0",
+                      "name": "chip32",
+                      "width": "fill_container",
+                      "fill": "$--mahjong-primary-soft",
+                      "cornerRadius": 16,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "XhemF",
+                          "name": "chip32Text",
+                          "fill": "$--mahjong-primary-strong",
+                          "content": "32",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 15,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "tTB9i",
+                  "name": "chipRow2",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "OqDmj",
+                      "name": "chip64",
+                      "width": "fill_container",
+                      "fill": "$--mahjong-primary-soft",
+                      "cornerRadius": 16,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "xFSJO",
+                          "name": "chip64Text",
+                          "fill": "$--mahjong-primary-strong",
+                          "content": "64",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 15,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "9kYmz",
+                      "name": "chip128",
+                      "width": "fill_container",
+                      "fill": "$--mahjong-primary-soft",
+                      "cornerRadius": 16,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "QaFdW",
+                          "name": "chip128Text",
+                          "fill": "$--mahjong-primary-strong",
+                          "content": "128",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 15,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "kTUE2",
+                      "name": "chipEmpty",
+                      "width": "fill_container",
+                      "fill": "#F5EFE2",
+                      "cornerRadius": 16,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ziBBT",
+                          "name": "chipEmptyText",
+                          "fill": "$--mahjong-muted",
+                          "content": "已选 8",
+                          "fontFamily": "Geist",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "b8PfW",
+              "name": "Players",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "phvGI",
+                  "name": "Row 1",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "zc1Z0",
+                      "name": "Player 1",
+                      "width": "fill_container",
+                      "fill": "$--mahjong-surface",
+                      "cornerRadius": 24,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1,
+                        "fill": "$--mahjong-primary"
+                      },
+                      "layout": "vertical",
+                      "gap": 10,
+                      "padding": 14,
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "SKOVo",
+                          "name": "a1",
+                          "fill": "$--mahjong-primary-soft",
+                          "width": 52,
+                          "height": 52
+                        },
+                        {
+                          "type": "text",
+                          "id": "X4NvI",
+                          "name": "n1",
+                          "fill": "$--mahjong-text",
+                          "content": "东风",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 16,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "y44ub",
+                          "name": "s1",
+                          "fill": "$--mahjong-primary-strong",
+                          "content": "0",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 34,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "yiu4T",
+                          "name": "b1",
+                          "width": "fill_container",
+                          "fill": "$--mahjong-primary",
+                          "cornerRadius": 18,
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 0
+                          },
+                          "padding": [
+                            12,
+                            14
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "n4gMi",
+                              "name": "t1",
+                              "fill": "#FFFFFF",
+                              "content": "给分",
+                              "fontFamily": "Geist",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "vM3T8",
+                      "name": "Player 2",
+                      "width": "fill_container",
+                      "fill": "$--mahjong-surface",
+                      "cornerRadius": 24,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1,
+                        "fill": "$--mahjong-line"
+                      },
+                      "layout": "vertical",
+                      "gap": 10,
+                      "padding": 14,
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "N2Jyj",
+                          "name": "a2",
+                          "fill": "#F5EFE2",
+                          "width": 52,
+                          "height": 52
+                        },
+                        {
+                          "type": "text",
+                          "id": "C9bI2",
+                          "name": "n2",
+                          "fill": "$--mahjong-text",
+                          "content": "南风",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 16,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "bllHU",
+                          "name": "s2",
+                          "fill": "$--mahjong-text",
+                          "content": "0",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 34,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "dnU01",
+                          "name": "b2",
+                          "width": "fill_container",
+                          "fill": "#DDEBDD",
+                          "cornerRadius": 18,
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1,
+                            "fill": "$--mahjong-line"
+                          },
+                          "padding": [
+                            12,
+                            14
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "nptVK",
+                              "name": "t2",
+                              "fill": "$--mahjong-muted",
+                              "content": "给分",
+                              "fontFamily": "Geist",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "r8ejq",
+                  "name": "Row 2",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "xKSZX",
+                      "name": "Player 3",
+                      "width": "fill_container",
+                      "fill": "$--mahjong-surface",
+                      "cornerRadius": 24,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1,
+                        "fill": "$--mahjong-line"
+                      },
+                      "layout": "vertical",
+                      "gap": 10,
+                      "padding": 14,
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "YIsw9",
+                          "name": "a3",
+                          "fill": "$--mahjong-primary-soft",
+                          "width": 52,
+                          "height": 52
+                        },
+                        {
+                          "type": "text",
+                          "id": "CZ4Gt",
+                          "name": "n3",
+                          "fill": "$--mahjong-text",
+                          "content": "西风",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 16,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "WnNWn",
+                          "name": "s3",
+                          "fill": "$--mahjong-primary-strong",
+                          "content": "0",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 34,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "5A6ul",
+                          "name": "b3",
+                          "width": "fill_container",
+                          "fill": "#DDEBDD",
+                          "cornerRadius": 18,
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1,
+                            "fill": "$--mahjong-line"
+                          },
+                          "padding": [
+                            12,
+                            14
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "MeDQJ",
+                              "name": "t3",
+                              "fill": "$--mahjong-muted",
+                              "content": "给分",
+                              "fontFamily": "Geist",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "E1IQw",
+                      "name": "Player 4",
+                      "width": "fill_container",
+                      "fill": "$--mahjong-surface",
+                      "cornerRadius": 24,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1,
+                        "fill": "$--mahjong-line"
+                      },
+                      "layout": "vertical",
+                      "gap": 10,
+                      "padding": 14,
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "3Dyjh",
+                          "name": "a4",
+                          "fill": "#F5EFE2",
+                          "width": 52,
+                          "height": 52
+                        },
+                        {
+                          "type": "text",
+                          "id": "Xr1Iv",
+                          "name": "n4",
+                          "fill": "$--mahjong-text",
+                          "content": "北风",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 16,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "sRHQU",
+                          "name": "s4",
+                          "fill": "$--mahjong-text",
+                          "content": "0",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 34,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "PexQX",
+                          "name": "b4",
+                          "width": "fill_container",
+                          "fill": "#DDEBDD",
+                          "cornerRadius": 18,
+                          "stroke": {
+                            "align": "inside",
+                            "thickness": 1,
+                            "fill": "$--mahjong-line"
+                          },
+                          "padding": [
+                            12,
+                            14
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "mGzit",
+                              "name": "t4",
+                              "fill": "$--mahjong-muted",
+                              "content": "给分",
+                              "fontFamily": "Geist",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "themes": {
+    "Mode": [
+      "Light",
+      "Dark"
+    ]
+  },
+  "variables": {
+    "--sidebar": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#E7E8E5"
+        },
+        {
+          "value": "#18181b",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--sidebar-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#666666"
+        },
+        {
+          "value": "#fafafa",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--sidebar-primary": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#18181b"
+        },
+        {
+          "value": "#18181b",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--sidebar-primary-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#fafafa"
+        },
+        {
+          "value": "#fafafa",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--sidebar-border": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#CBCCC9"
+        },
+        {
+          "value": "#ffffff1a",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--sidebar-accent": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#CBCCC9"
+        },
+        {
+          "value": "#2a2a30",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--sidebar-accent-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#18181b"
+        },
+        {
+          "value": "#fafafa",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--sidebar-ring": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#71717a"
+        },
+        {
+          "value": "#71717a",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--background": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#F2F3F0"
+        },
+        {
+          "value": "#111111",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#111111"
+        },
+        {
+          "value": "#FFFFFF",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--card": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#FFFFFF"
+        },
+        {
+          "value": "#1A1A1A",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--card-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#111111"
+        },
+        {
+          "value": "#FFFFFF",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--popover": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#FFFFFF"
+        },
+        {
+          "value": "#1A1A1A",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--popover-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#111111"
+        },
+        {
+          "value": "#FFFFFF",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--primary": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#FF8400"
+        },
+        {
+          "value": "#FF8400",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--primary-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#111111"
+        },
+        {
+          "value": "#111111",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--secondary": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#E7E8E5"
+        },
+        {
+          "value": "#2E2E2E",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--secondary-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#111111"
+        },
+        {
+          "value": "#FFFFFF",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--muted": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#F2F3F0"
+        },
+        {
+          "value": "#2E2E2E",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--muted-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#666666"
+        },
+        {
+          "value": "#B8B9B6",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--accent": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#F2F3F0"
+        },
+        {
+          "value": "#111111",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--accent-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#111111"
+        },
+        {
+          "value": "#F2F3F0",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--destructive": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#D93C15"
+        },
+        {
+          "value": "#FF5C33",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--border": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#CBCCC9"
+        },
+        {
+          "value": "#2E2E2E",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--input": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#CBCCC9"
+        },
+        {
+          "value": "#2E2E2E",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--ring": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#666666"
+        },
+        {
+          "value": "#666666",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--white": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "--black": {
+      "type": "color",
+      "value": "#000000"
+    },
+    "--font-primary": {
+      "type": "string",
+      "value": "JetBrains Mono"
+    },
+    "--font-secondary": {
+      "type": "string",
+      "value": "Geist"
+    },
+    "--radius-none": {
+      "type": "number",
+      "value": 0
+    },
+    "--radius-pill": {
+      "type": "number",
+      "value": 999
+    },
+    "--color-success": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#DFE6E1"
+        },
+        {
+          "value": "#222924",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--color-success-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#004D1A"
+        },
+        {
+          "value": "#B6FFCE",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--color-warning": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#E9E3D8"
+        },
+        {
+          "value": "#291C0F",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--color-warning-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#804200"
+        },
+        {
+          "value": "#FF8400",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--color-error": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#E5DCDA"
+        },
+        {
+          "value": "#24100B",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--color-error-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#8C1C00"
+        },
+        {
+          "value": "#FF5C33",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--color-info": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#DFDFE6"
+        },
+        {
+          "value": "#222229",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--color-info-foreground": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#000066"
+        },
+        {
+          "value": "#B2B2FF",
+          "theme": {
+            "Mode": "Dark"
+          }
+        }
+      ]
+    },
+    "--radius-m": {
+      "type": "number",
+      "value": 16
+    },
+    "--mahjong-bg": {
+      "type": "color",
+      "value": "#F3F7F2"
+    },
+    "--mahjong-gold": {
+      "type": "color",
+      "value": "#E7C98C"
+    },
+    "--mahjong-line": {
+      "type": "color",
+      "value": "#D8E4D7"
+    },
+    "--mahjong-muted": {
+      "type": "color",
+      "value": "#6C7D72"
+    },
+    "--mahjong-primary": {
+      "type": "color",
+      "value": "#6FA286"
+    },
+    "--mahjong-primary-soft": {
+      "type": "color",
+      "value": "#DDEBDD"
+    },
+    "--mahjong-primary-strong": {
+      "type": "color",
+      "value": "#5D8F74"
+    },
+    "--mahjong-primary-tint": {
+      "type": "color",
+      "value": "#EEF5EE"
+    },
+    "--mahjong-surface": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "--mahjong-text": {
+      "type": "color",
+      "value": "#203127"
+    }
+  }
+}

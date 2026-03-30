@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f3f7f2;
+  --foreground: #203127;
+  --mahjong-surface: #ffffff;
+  --mahjong-line: #d8e4d7;
+  --mahjong-primary: #6fa286;
+  --mahjong-primary-strong: #5d8f74;
+  --mahjong-primary-soft: #ddebdd;
+  --mahjong-primary-tint: #eef5ee;
+  --mahjong-text: #203127;
+  --mahjong-muted: #6c7d72;
+  --mahjong-gold: #e7c98c;
+  --success: #0b6b48;
+  --danger: #b42318;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-mahjong-surface: var(--mahjong-surface);
+  --color-mahjong-line: var(--mahjong-line);
+  --color-mahjong-primary: var(--mahjong-primary);
+  --color-mahjong-primary-strong: var(--mahjong-primary-strong);
+  --color-mahjong-primary-soft: var(--mahjong-primary-soft);
+  --color-mahjong-primary-tint: var(--mahjong-primary-tint);
+  --color-mahjong-text: var(--mahjong-text);
+  --color-mahjong-muted: var(--mahjong-muted);
+  --color-mahjong-gold: var(--mahjong-gold);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(circle at top left, rgba(111, 162, 134, 0.12), transparent 30%),
+    radial-gradient(circle at 85% 12%, rgba(231, 201, 140, 0.22), transparent 18%),
+    linear-gradient(180deg, #f7fbf6 0%, #edf5ed 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+a,
+button,
+input,
+select {
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+::selection {
+  background: rgba(183, 79, 45, 0.18);
+}
+
+@layer components {
+  .screen-shell {
+    @apply relative overflow-hidden rounded-[34px] border border-mahjong-line bg-background shadow-[0_30px_80px_rgba(97,141,114,0.16)];
+  }
+
+  .surface-card {
+    @apply rounded-[30px] border border-mahjong-line bg-mahjong-surface shadow-[0_18px_40px_rgba(109,142,118,0.12)];
+  }
+
+  .surface-soft {
+    @apply rounded-[24px] border border-mahjong-line bg-mahjong-primary-tint;
+  }
+
+  .field-shell {
+    @apply min-h-12 w-full rounded-[24px] border border-mahjong-line bg-mahjong-surface px-4 text-sm text-mahjong-text outline-none focus:border-mahjong-primary focus:ring-4 focus:ring-[#DDEBDD];
+  }
+
+  .input-shell {
+    @apply min-h-12 w-full rounded-[24px] border border-mahjong-line bg-mahjong-surface px-4 text-sm text-mahjong-text outline-none focus:border-mahjong-primary focus:ring-4 focus:ring-[#DDEBDD];
+  }
+
+  .field-label {
+    @apply mb-2 block text-sm font-medium text-mahjong-muted;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-transparent bg-mahjong-primary-soft px-3 py-1 text-xs font-medium text-mahjong-primary-strong;
+  }
+
+  .filter-chip {
+    @apply min-h-11 rounded-full border border-mahjong-line bg-mahjong-surface px-4 text-mahjong-text shadow-[0_10px_20px_rgba(109,142,118,0.08)];
+  }
+
+  .primary-button {
+    @apply inline-flex items-center justify-center rounded-full bg-mahjong-primary px-5 py-3 text-sm font-semibold text-white shadow-[0_18px_30px_rgba(95,143,116,0.22)] hover:-translate-y-0.5 hover:bg-mahjong-primary-strong;
+  }
+
+  .secondary-button {
+    @apply inline-flex items-center justify-center rounded-full border border-mahjong-line bg-mahjong-surface px-4 py-2.5 text-sm font-medium text-mahjong-muted hover:border-mahjong-primary hover:text-mahjong-primary-strong;
+  }
+
+  .metric-value {
+    @apply text-[1.9rem] font-semibold tracking-tight text-mahjong-text;
+  }
+
+  .status-pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-mahjong-line bg-mahjong-surface px-3 py-1.5 text-xs font-medium text-mahjong-muted;
+  }
 }
