@@ -9,9 +9,9 @@ import {
   SELF_DRAW_RULES,
   formatCurrency,
   formatDate,
-  formatDateTime,
   formatSignedCurrency,
   formatSignedNumber,
+  formatTime,
   type MahjongVariant,
   type SelfDrawRule,
 } from "@/lib/mahjong";
@@ -31,7 +31,6 @@ type MatchFormState = {
   matchDate: string;
   startAt: string;
   endAt: string;
-  gameplayType: string;
   swapThreeEnabled: boolean;
   mahjongVariant: MahjongVariant;
   selfDrawRule: SelfDrawRule;
@@ -54,7 +53,6 @@ function createInitialFormState(now = new Date()): MatchFormState {
     matchDate: toDateValue(now),
     startAt: toDateTimeLocalValue(now),
     endAt: toDateTimeLocalValue(new Date(now.getTime() + 2 * 60 * 60 * 1000)),
-    gameplayType: "",
     swapThreeEnabled: true,
     mahjongVariant: MAHJONG_VARIANTS[0],
     selfDrawRule: SELF_DRAW_RULES[0],
@@ -205,7 +203,6 @@ export default function StatisticsPage() {
       matchDate: draft.matchDate,
       startAt: draft.startAt,
       endAt: draft.endAt,
-      gameplayType: draft.gameplayType.trim(),
       swapThreeEnabled: draft.swapThreeEnabled,
       mahjongVariant: draft.mahjongVariant,
       selfDrawRule: draft.selfDrawRule,
@@ -216,33 +213,24 @@ export default function StatisticsPage() {
     setDraft(createInitialFormState());
     setMessage({
       tone: "success",
-      text: "这场对局已经写入本地缓存，首页统计会立刻同步。",
+      text: "本局已写入本地缓存。",
     });
   }
 
   return (
     <div ref={rootRef} className="space-y-3 pb-2">
       <section data-reveal="hero" className="surface-card overflow-hidden p-4">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <span className="chip">记一场麻将</span>
-            <h2 className="mt-4 text-[2rem] font-semibold tracking-tight text-mahjong-text">
-              记一场麻将，把输赢和规则一次写全。
-            </h2>
-            <p className="mt-2 max-w-xs text-sm leading-6 text-mahjong-muted">
-              所有数据都保存在当前浏览器。只要录进去，首页就会按同一份缓存直接更新你的总输赢和胜率。
-            </p>
-          </div>
-          <div className="rounded-[24px] border border-mahjong-line bg-mahjong-primary-tint px-4 py-3 text-right">
-            <p className="text-xs uppercase tracking-[0.24em] text-mahjong-muted">
-              已记录
-            </p>
-            <p className="mt-2 text-3xl font-semibold text-mahjong-text">
-              {records.length}
-            </p>
-            <p className="mt-1 text-xs text-mahjong-muted">场对局</p>
-          </div>
+        <div className="flex items-center justify-between gap-3">
+          <span className="chip">记一场</span>
+          <span className="status-pill bg-mahjong-primary-tint">已记 {records.length} 场</span>
         </div>
+
+        <h2 className="mt-4 text-[1.75rem] font-semibold tracking-tight text-mahjong-text">
+          记一场麻将
+        </h2>
+        <p className="mt-2 max-w-xs text-sm leading-6 text-mahjong-muted">
+          输赢、规则和金额都保存在本地。
+        </p>
       </section>
 
       {message ? (
@@ -259,18 +247,13 @@ export default function StatisticsPage() {
       ) : null}
 
       <section data-reveal="form" className="surface-card p-4">
-        <div>
-          <p className="text-sm font-medium text-mahjong-muted">录入表单</p>
-          <h3 className="mt-1 text-lg font-semibold text-mahjong-text">
-            时间、玩法、输赢分数和折算金额都在这里完成
-          </h3>
-        </div>
+        <h3 className="text-lg font-semibold text-mahjong-text">录入本局</h3>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-3">
-          <div className="surface-soft p-4">
-            <p className="text-sm font-semibold text-mahjong-text">对局时间</p>
-            <div className="mt-3 grid gap-3">
-              <label>
+          <div className="surface-soft p-3.5 sm:p-4">
+            <p className="text-sm font-semibold text-mahjong-text">时间</p>
+            <div className="mt-3 grid gap-2.5">
+              <label className="block min-w-0">
                 <span className="field-label">麻将进行日期</span>
                 <input
                   name="matchDate"
@@ -282,7 +265,7 @@ export default function StatisticsPage() {
                 />
               </label>
 
-              <label>
+              <label className="block min-w-0">
                 <span className="field-label">开始时间</span>
                 <input
                   name="startAt"
@@ -294,7 +277,7 @@ export default function StatisticsPage() {
                 />
               </label>
 
-              <label>
+              <label className="block min-w-0">
                 <span className="field-label">结束时间</span>
                 <input
                   name="endAt"
@@ -308,22 +291,9 @@ export default function StatisticsPage() {
             </div>
           </div>
 
-          <div className="surface-soft p-4">
-            <p className="text-sm font-semibold text-mahjong-text">玩法与规则</p>
-            <div className="mt-3 grid gap-3">
-              <label>
-                <span className="field-label">玩法类型</span>
-                <input
-                  name="gameplayType"
-                  type="text"
-                  required
-                  placeholder="例如：血战到底"
-                  value={draft.gameplayType}
-                  onChange={(event) => updateDraft("gameplayType", event.target.value)}
-                  className="input-shell"
-                />
-              </label>
-
+          <div className="surface-soft p-3.5 sm:p-4">
+            <p className="text-sm font-semibold text-mahjong-text">规则</p>
+            <div className="mt-3 grid gap-2.5">
               <CustomSelect
                 name="mahjongVariant"
                 label="麻将种类"
@@ -376,10 +346,10 @@ export default function StatisticsPage() {
             </div>
           </div>
 
-          <div className="surface-soft p-4">
-            <p className="text-sm font-semibold text-mahjong-text">输赢与折算</p>
-            <div className="mt-3 grid gap-3">
-              <label>
+          <div className="surface-soft p-3.5 sm:p-4">
+            <p className="text-sm font-semibold text-mahjong-text">输赢</p>
+            <div className="mt-3 grid gap-2.5">
+              <label className="block min-w-0">
                 <span className="field-label">输赢分数</span>
                 <input
                   name="scoreDelta"
@@ -393,7 +363,7 @@ export default function StatisticsPage() {
                 />
               </label>
 
-              <label>
+              <label className="block min-w-0">
                 <span className="field-label">每分金额（元）</span>
                 <input
                   name="amountPerPoint"
@@ -414,7 +384,7 @@ export default function StatisticsPage() {
 
           <div className="flex items-center justify-between gap-3 rounded-[24px] border border-mahjong-line bg-mahjong-surface px-4 py-3">
             <p className="max-w-[14rem] text-sm leading-6 text-mahjong-muted">
-              输赢钱会按“输赢分数 × 每分金额”自动折算，不需要额外填写。
+              输赢钱会自动折算。
             </p>
             <button type="submit" className="primary-button shrink-0">
               提交本局
@@ -425,12 +395,7 @@ export default function StatisticsPage() {
 
       <section data-reveal="records" className="surface-card p-4">
         <div className="flex items-end justify-between gap-3">
-          <div>
-            <p className="text-sm font-medium text-mahjong-muted">最近记录</p>
-            <h3 className="mt-1 text-lg font-semibold text-mahjong-text">
-              刚保存的结果会先出现在这里
-            </h3>
-          </div>
+          <h3 className="text-lg font-semibold text-mahjong-text">最近记录</h3>
           <span className="status-pill">共 {records.length} 场</span>
         </div>
 
@@ -440,7 +405,7 @@ export default function StatisticsPage() {
               还没有任何对局记录
             </p>
             <p className="mt-3 text-sm leading-7 text-mahjong-muted">
-              保存第一场之后，这里会显示最近记录，首页也会立即把它纳入统计。
+              保存第一场后，这里会先显示最新结果。
             </p>
           </div>
         ) : (
@@ -456,14 +421,10 @@ export default function StatisticsPage() {
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="truncate text-base font-semibold text-mahjong-text">
-                        {record.gameplayType}
-                      </p>
-                      <p className="mt-1 text-sm text-mahjong-muted">
                         {formatDate(record.matchDate)}
                       </p>
                       <p className="mt-1 text-sm leading-6 text-mahjong-muted">
-                        {formatDateTime(record.startAt)} 至{" "}
-                        {formatDateTime(record.endAt)}
+                        {formatTime(record.startAt)} - {formatTime(record.endAt)}
                       </p>
                     </div>
                     <div className="text-right">

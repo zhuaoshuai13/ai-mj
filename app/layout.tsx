@@ -45,7 +45,7 @@ export default function RootLayout({
                     麻将记分台
                   </h1>
                   <p className="mt-1 text-sm text-mahjong-muted">
-                    本地缓存记分、筛选战绩、快速查看胜率
+                    本地记分，直接看战绩
                   </p>
                 </div>
                 <NavigationMenu />

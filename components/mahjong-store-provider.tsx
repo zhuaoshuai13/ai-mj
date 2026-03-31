@@ -13,7 +13,6 @@ import {
   buildSummary,
   defaultFilters,
   filterRecords,
-  getGameplayTypes,
   sortRecords,
   type DashboardFilters,
   type DashboardSummary,
@@ -25,7 +24,6 @@ type MahjongStoreValue = {
   records: MahjongMatchRecord[];
   filters: DashboardFilters;
   summary: DashboardSummary;
-  gameplayTypes: string[];
   addRecord: (record: NewMahjongMatchRecord) => void;
   updateFilters: (filters: Partial<DashboardFilters>) => void;
   resetFilters: () => void;
@@ -101,7 +99,6 @@ export function MahjongStoreProvider({ children }: PropsWithChildren) {
 
   const filteredRecords = filterRecords(records, filters);
   const summary = buildSummary(filteredRecords);
-  const gameplayTypes = getGameplayTypes(records);
 
   return (
     <MahjongStoreContext.Provider
@@ -109,7 +106,6 @@ export function MahjongStoreProvider({ children }: PropsWithChildren) {
         records,
         filters,
         summary,
-        gameplayTypes,
         addRecord(record) {
           saveStoredRecords(
             sortRecords([

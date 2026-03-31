@@ -7,10 +7,12 @@ import CustomSelect, { type CustomSelectOption } from "@/components/custom-selec
 import { useMahjongStore } from "@/components/mahjong-store-provider";
 import {
   MAHJONG_VARIANTS,
-  formatDateTime,
+  formatCurrency,
+  formatDate,
   formatRate,
   formatSignedCurrency,
   formatSignedNumber,
+  formatTime,
   type MahjongVariant,
 } from "@/lib/mahjong";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
@@ -29,36 +31,21 @@ function getDeltaTone(value: number) {
 
 function getTrendLabel(totalScoreDelta: number) {
   if (totalScoreDelta > 0) {
-    return "状态稳定上扬";
+    return "手气上扬";
   }
 
   if (totalScoreDelta < 0) {
-    return "节奏需要调整";
+    return "需要调整";
   }
 
-  return "走势保持平稳";
+  return "走势平稳";
 }
 
 export default function HomeDashboard() {
   const rootRef = useRef<HTMLDivElement>(null);
   const reducedMotion = usePrefersReducedMotion();
-  const {
-    filters,
-    gameplayTypes,
-    records,
-    resetFilters,
-    summary,
-    updateFilters,
-  } = useMahjongStore();
-  const hasFilters = Boolean(
-    filters.from || filters.to || filters.gameplayType || filters.mahjongVariant,
-  );
-  const gameplayOptions: CustomSelectOption<string>[] = gameplayTypes.map(
-    (gameplayType) => ({
-      value: gameplayType,
-      label: gameplayType,
-    }),
-  );
+  const { filters, records, resetFilters, summary, updateFilters } = useMahjongStore();
+  const hasFilters = Boolean(filters.from || filters.to || filters.mahjongVariant);
   const variantOptions: CustomSelectOption<MahjongVariant>[] = MAHJONG_VARIANTS.map(
     (variant) => ({
       value: variant,
@@ -69,21 +56,21 @@ export default function HomeDashboard() {
     {
       label: "总输赢分数",
       value: `${formatSignedNumber(summary.totalScoreDelta)} 分`,
-      hint: "筛选结果的分数净值",
+      hint: `当前 ${summary.totalMatches} 场`,
       tone: getDeltaTone(summary.totalScoreDelta),
       surface: "bg-mahjong-surface",
     },
     {
       label: "总输赢钱",
       value: formatSignedCurrency(summary.totalMoneyDelta),
-      hint: "按每分金额折算",
+      hint: "按每分折算",
       tone: getDeltaTone(summary.totalMoneyDelta),
       surface: "bg-mahjong-primary-tint",
     },
     {
       label: "胜率",
       value: formatRate(summary.winRate),
-      hint: `${summary.totalWins}/${summary.totalMatches || 0} 场为正分`,
+      hint: `正分 ${summary.totalWins} 场`,
       tone: "text-mahjong-text",
       surface: "bg-mahjong-surface",
     },
@@ -161,21 +148,20 @@ export default function HomeDashboard() {
   return (
     <div ref={rootRef} className="space-y-3 pb-2">
       <section data-reveal="hero" className="surface-card overflow-hidden p-4">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <span className="chip">近况总览</span>
-            <h2 className="mt-4 text-[2rem] font-semibold tracking-tight text-mahjong-text">
-              这段时间的手气账本
-            </h2>
-            <p className="mt-2 max-w-xs text-sm leading-6 text-mahjong-muted">
-              首页直接汇总筛选后的输赢分数、输赢钱和胜率，让你一眼看清最近的状态。
-            </p>
-          </div>
+        <div className="flex items-center justify-between gap-3">
+          <span className="chip">近况</span>
           <span className="status-pill shrink-0">
             <span className="h-2 w-2 rounded-full bg-mahjong-primary" />
             {getTrendLabel(summary.totalScoreDelta)}
           </span>
         </div>
+
+        <h2 className="mt-4 text-[1.75rem] font-semibold tracking-tight text-mahjong-text">
+          最近手气
+        </h2>
+        <p className="mt-2 max-w-xs text-sm leading-6 text-mahjong-muted">
+          筛选后直接看净分、输赢钱和胜率。
+        </p>
 
         <div className="mt-4 grid gap-3 grid-cols-[1.25fr_0.9fr]">
           <div className="surface-soft p-4">
@@ -184,7 +170,7 @@ export default function HomeDashboard() {
               {formatSignedNumber(summary.totalScoreDelta)}
             </p>
             <p className="mt-2 text-sm text-mahjong-muted">
-              当前筛选共 {summary.totalMatches} 场，胜场 {summary.totalWins} 场
+              共 {summary.totalMatches} 场，正分 {summary.totalWins} 场
             </p>
           </div>
 
@@ -193,9 +179,7 @@ export default function HomeDashboard() {
             <p className="mt-3 text-[2rem] font-semibold text-mahjong-text">
               {formatRate(summary.winRate)}
             </p>
-            <p className="mt-2 text-sm text-mahjong-muted">
-              输赢样本 {summary.totalMatches || 0} 场
-            </p>
+            <p className="mt-2 text-sm text-mahjong-muted">样本 {summary.totalMatches} 场</p>
           </div>
         </div>
 
@@ -208,19 +192,14 @@ export default function HomeDashboard() {
           </div>
           <span className="status-pill bg-mahjong-primary-tint">
             <span className="h-2 w-2 rounded-full bg-mahjong-gold" />
-            本地缓存已同步
+            已同步
           </span>
         </div>
       </section>
 
       <section data-reveal="filters" className="surface-card p-4">
         <div className="flex items-center justify-between gap-3">
-          <div>
-            <p className="text-sm font-medium text-mahjong-muted">筛选条件</p>
-            <h3 className="mt-1 text-lg font-semibold text-mahjong-text">
-              按时间、玩法和麻将种类看战绩
-            </h3>
-          </div>
+          <h3 className="text-lg font-semibold text-mahjong-text">筛选战绩</h3>
           <button
             type="button"
             onClick={resetFilters}
@@ -232,7 +211,7 @@ export default function HomeDashboard() {
         </div>
 
         <div className="mt-4 grid gap-3">
-          <label>
+          <label className="block min-w-0">
             <span className="field-label">开始时间</span>
             <input
               type="datetime-local"
@@ -242,7 +221,7 @@ export default function HomeDashboard() {
             />
           </label>
 
-          <label>
+          <label className="block min-w-0">
             <span className="field-label">结束时间</span>
             <input
               type="datetime-local"
@@ -253,15 +232,7 @@ export default function HomeDashboard() {
           </label>
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          <CustomSelect
-            value={filters.gameplayType}
-            placeholder="全部玩法"
-            options={gameplayOptions}
-            appearance="pill"
-            emptyText="录入战绩后才会出现玩法类型"
-            onChange={(gameplayType) => updateFilters({ gameplayType })}
-          />
+        <div className="mt-3">
           <CustomSelect
             value={filters.mahjongVariant}
             placeholder="全部种类"
@@ -294,12 +265,7 @@ export default function HomeDashboard() {
 
       <section data-reveal="panel" className="surface-card p-4">
         <div className="flex items-end justify-between gap-3">
-          <div>
-            <p className="text-sm font-medium text-mahjong-muted">最近战绩</p>
-            <h3 className="mt-1 text-lg font-semibold text-mahjong-text">
-              当前筛选下的最新对局
-            </h3>
-          </div>
+          <h3 className="text-lg font-semibold text-mahjong-text">最近对局</h3>
           <span className="status-pill">展示最近 6 场</span>
         </div>
 
@@ -310,8 +276,8 @@ export default function HomeDashboard() {
             </p>
             <p className="mt-3 text-sm leading-7 text-mahjong-muted">
               {records.length === 0
-                ? "先去统计页录入第一场麻将结果，首页会自动生成属于你的输赢分数和胜率。"
-                : "换一个时间范围、玩法类型或麻将种类试试，系统会重新计算这一段的战绩。"}
+                ? "先去统计页录入第一场。"
+                : "换个时间或麻将种类试试。"}
             </p>
             <Link href="/statistics" className="primary-button mt-6">
               去统计页录入对局
@@ -330,11 +296,10 @@ export default function HomeDashboard() {
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="truncate text-base font-semibold text-mahjong-text">
-                        {record.gameplayType}
+                        {formatDate(record.matchDate)}
                       </p>
                       <p className="mt-1 text-sm leading-6 text-mahjong-muted">
-                        {formatDateTime(record.startAt)} 至{" "}
-                        {formatDateTime(record.endAt)}
+                        {formatTime(record.startAt)} - {formatTime(record.endAt)}
                       </p>
                     </div>
                     <div className="text-right">
@@ -352,6 +317,9 @@ export default function HomeDashboard() {
                     <span className="status-pill">自摸 {record.selfDrawRule}</span>
                     <span className="status-pill">
                       {record.swapThreeEnabled ? "换三张" : "不换三张"}
+                    </span>
+                    <span className="status-pill">
+                      每分 {formatCurrency(record.amountPerPoint)}
                     </span>
                   </div>
                 </article>

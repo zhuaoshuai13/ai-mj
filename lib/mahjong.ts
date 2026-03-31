@@ -11,7 +11,7 @@ export type MahjongMatchRecord = {
   matchDate: string;
   startAt: string;
   endAt: string;
-  gameplayType: string;
+  gameplayType?: string;
   swapThreeEnabled: boolean;
   mahjongVariant: MahjongVariant;
   selfDrawRule: SelfDrawRule;
@@ -24,7 +24,6 @@ export type NewMahjongMatchRecord = Omit<MahjongMatchRecord, "id">;
 export type DashboardFilters = {
   from: string;
   to: string;
-  gameplayType: string;
   mahjongVariant: MahjongVariant | "";
 };
 
@@ -40,7 +39,6 @@ export type DashboardSummary = {
 export const defaultFilters: DashboardFilters = {
   from: "",
   to: "",
-  gameplayType: "",
   mahjongVariant: "",
 };
 
@@ -66,10 +64,6 @@ export function filterRecords(
     }
 
     if (filters.to && startedAt > toTimestamp(filters.to)) {
-      return false;
-    }
-
-    if (filters.gameplayType && record.gameplayType !== filters.gameplayType) {
       return false;
     }
 
@@ -103,12 +97,6 @@ export function buildSummary(filteredRecords: MahjongMatchRecord[]) {
     totalMoneyDelta,
     winRate: totalMatches === 0 ? 0 : (totalWins / totalMatches) * 100,
   } satisfies DashboardSummary;
-}
-
-export function getGameplayTypes(records: MahjongMatchRecord[]) {
-  return [...new Set(records.map((record) => record.gameplayType))].sort(
-    (left, right) => left.localeCompare(right, "zh-CN"),
-  );
 }
 
 export function formatCurrency(value: number) {
@@ -150,6 +138,13 @@ export function formatDateTime(value: string) {
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date(value));
+}
+
+export function formatTime(value: string) {
+  return new Intl.DateTimeFormat("zh-CN", {
     hour: "2-digit",
     minute: "2-digit",
   }).format(new Date(value));

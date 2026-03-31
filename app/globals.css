@@ -63,29 +63,41 @@ select {
     transform 160ms ease;
 }
 
+input[type="date"],
+input[type="datetime-local"] {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+}
+
+input[type="date"]::-webkit-date-and-time-value,
+input[type="datetime-local"]::-webkit-date-and-time-value {
+  text-align: left;
+}
+
 ::selection {
   background: rgba(183, 79, 45, 0.18);
 }
 
 @layer components {
   .screen-shell {
-    @apply relative overflow-hidden rounded-[34px] border border-mahjong-line bg-background shadow-[0_30px_80px_rgba(97,141,114,0.16)];
+    @apply relative min-w-0 overflow-hidden rounded-[34px] border border-mahjong-line bg-background shadow-[0_30px_80px_rgba(97,141,114,0.16)];
   }
 
   .surface-card {
-    @apply rounded-[30px] border border-mahjong-line bg-mahjong-surface shadow-[0_18px_40px_rgba(109,142,118,0.12)];
+    @apply min-w-0 rounded-[30px] border border-mahjong-line bg-mahjong-surface shadow-[0_18px_40px_rgba(109,142,118,0.12)];
   }
 
   .surface-soft {
-    @apply rounded-[24px] border border-mahjong-line bg-mahjong-primary-tint;
+    @apply min-w-0 rounded-[24px] border border-mahjong-line bg-mahjong-primary-tint;
   }
 
   .field-shell {
-    @apply min-h-12 w-full rounded-[24px] border border-mahjong-line bg-mahjong-surface px-4 text-sm text-mahjong-text outline-none focus:border-mahjong-primary focus:ring-4 focus:ring-[#DDEBDD];
+    @apply min-h-12 min-w-0 w-full max-w-full rounded-[24px] border border-mahjong-line bg-mahjong-surface px-3.5 text-[13px] text-mahjong-text outline-none focus:border-mahjong-primary focus:ring-4 focus:ring-[#DDEBDD] sm:px-4 sm:text-sm;
   }
 
   .input-shell {
-    @apply min-h-12 w-full rounded-[24px] border border-mahjong-line bg-mahjong-surface px-4 text-sm text-mahjong-text outline-none focus:border-mahjong-primary focus:ring-4 focus:ring-[#DDEBDD];
+    @apply block min-h-12 min-w-0 w-full max-w-full rounded-[24px] border border-mahjong-line bg-mahjong-surface px-3.5 text-[13px] text-mahjong-text outline-none focus:border-mahjong-primary focus:ring-4 focus:ring-[#DDEBDD] sm:px-4 sm:text-sm;
   }
 
   .field-label {
